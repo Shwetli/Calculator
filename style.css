@@ -1,0 +1,147 @@
+:root {
+  --bg: #ffffff;
+  --panel: #f5f5f7;
+  --text: #111827;
+  --accent: #0b84ff;
+  --btn-bg: #ffffff;
+  --btn-shadow: rgba(0,0,0,0.06);
+  --muted: #6b7280;
+  --transition: 300ms ease;
+}
+
+/* Dark theme variables (overrides) */
+/* Dark theme variables (overrides) */
+.theme-dark {
+  --bg: #0f1724;             /* основен фон */
+  --panel: #1c2536;          /* панели малко по-светли от bg */
+  --text:   #e6eef8;           /* светъл текст */
+  --accent: #38bdf8;         /* акцентен цвят */
+  --btn-bg: #1a2333;         /* бутон фон различен от панела */
+  --btn-shadow: rgba(0,0,0,0.6);
+  --muted: #9aa7bb;          /* заглушен текст */
+  --btn-text: #ffffff;        /* текст на бутоните */
+  --btn-accent-bg: #38bdf8;  /* за "=" бутон */
+  --btn-accent-text: #0f1724;
+}
+
+/* бутони специално */
+.theme-dark .btn {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.theme-dark .btn.func-eq {
+  background: var(--btn-accent-bg);
+  color: var(--btn-accent-text);
+}
+.theme-dark .btn.func {
+  border:1px solid rgba(255,255,255,0.2);
+  color: var(--text);
+}
+.theme-dark .btn.op {
+  color: var(--accent);
+  font-weight:700;
+}
+.theme-dark .btn.num {
+  color: var(--text);
+  font-weight:600;
+}
+
+/* Hover effects за по-видими бутони */
+.theme-dark .btn:hover {
+  filter: brightness(1.1);
+}
+.theme-dark .btn.func-eq:hover {
+  filter: brightness(1.2);
+}
+
+
+/* Blue */
+.theme-blue {
+  --bg: #eaf4ff;
+  --panel: #d9efff;
+  --text: #000000;
+  --accent: #0b6eff;
+  --btn-bg: #ffffff;
+  --btn-shadow: rgba(2,48,71,0.06);
+  --muted: #315a7a;
+}
+
+/* Green */
+.theme-green {
+  --bg: #f0fff4;
+  --panel: #e3ffea;
+  --text: #042d1b;
+  --accent: #16a34a;
+  --btn-bg: #ffffff;
+  --btn-shadow: rgba(4,64,24,0.05);
+  --muted: #2f6b45;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:var(--text); transition:background var(--transition), color var(--transition); }
+
+.app { max-width:1100px; margin:18px auto; padding:16px; }
+
+.topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+.topbar h1 { font-size:1.15rem; margin:0; }
+.controls { display:flex; gap:8px; align-items:center; }
+.small { padding:8px 10px; border-radius:8px; border:0; background:var(--panel); box-shadow:0 2px 6px var(--btn-shadow); cursor:pointer; transition:transform 120ms ease; }
+.small:active { transform:translateY(1px) scale(0.998); }
+
+.calculator-wrap { display:grid; grid-template-columns: 1fr 320px; gap:12px; align-items:start; }
+@media (max-width:900px) {
+  .calculator-wrap { grid-template-columns: 1fr; }
+  .history-area { order:2; }
+}
+
+/* Display */
+.display-area { background:var(--panel); padding:12px; border-radius:12px; box-shadow:0 6px 18px var(--btn-shadow); transition:background var(--transition); }
+.display { min-height:56px; font-size:1.6rem; display:flex; align-items:center; justify-content:flex-end; padding:8px; word-break:break-all; }
+.subinfo { margin-top:6px; color:var(--muted); font-size:0.8rem; }
+
+/* Buttons */
+.buttons-area { background:transparent; display:flex; flex-direction:column; gap:10px; }
+.buttons-grid { display:grid; grid-template-columns: repeat(4,1fr); gap:8px; }
+.sci-grid { display:grid; grid-template-columns: repeat(4,1fr); gap:8px; }
+
+.btn {
+  background:var(--btn-bg);
+  border:0;
+  padding:14px;
+  border-radius:10px;
+  font-size:1rem;
+  box-shadow:0 6px 12px var(--btn-shadow);
+  cursor:pointer;
+  transition: transform 120ms ease, box-shadow var(--transition), background var(--transition);
+  user-select:none;
+}
+.btn:active { transform: translateY(2px) scale(0.997); }
+.btn.num { font-weight:600; }
+.btn.op { font-weight:700; }
+.btn.func { background:transparent; border:1px solid rgba(0,0,0,0.06); }
+.btn.func-eq { grid-column: span 1; background:var(--accent); color:white; font-weight:700; }
+
+.hidden { display:none; }
+
+/* History */
+.history-area { background:var(--panel); padding:12px; border-radius:12px; box-shadow:0 6px 18px var(--btn-shadow); min-height:200px; }
+.history-area h2 { margin:0 0 8px 0; font-size:1rem; }
+.history-list { list-style:none; margin:0; padding:0; max-height:420px; overflow:auto; }
+.history-list li { padding:8px; border-radius:8px; margin-bottom:6px; cursor:pointer; transition:background var(--transition); }
+.history-list li:hover { background:rgba(0,0,0,0.03); }
+
+/* Footer */
+.footer { margin-top:12px; color:var(--muted); text-align:center; font-size:0.85rem; }
+
+/* Smooth transitions */
+.btn, .display, .history-area, .buttons-area { transition: all var(--transition); }
+
+/* small screens: make buttons taller */
+@media (max-width:480px) {
+  .btn { padding:18px; font-size:1.05rem; border-radius:12px; }
+  .display { font-size:1.4rem; min-height:64px; }
+}
+
+/* nice focus style for keyboard users */
+.btn:focus { outline:3px solid rgba(0,0,0,0.06); }

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Научен уеб калкулатор</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Научен калкулатор</h1>
+      <div class="controls">
+        <label class="theme-select">
+          Тема:
+          <select id="themeSelect">
+            <option value="theme-light">Светла</option>
+            <option value="theme-dark">Тъмна</option>
+            <option value="theme-blue">Синя</option>
+            <option value="theme-green">Зелена</option>
+          </select>
+        </label>
+        <button id="toggleSci" class="small">Научен режим</button>
+        <button id="angleModeBtn" class="small">Радиани</button>
+      </div>
+    </header>
+
+    <main class="calculator-wrap">
+      <section class="display-area">
+        <div id="display" class="display">0</div>
+        <div class="subinfo">
+          <small id="modeNote">Триг функциите използват радиани.</small>
+        </div>
+      </section>
+
+      <section class="buttons-area">
+        <div class="buttons-grid">
+          <!-- row 1 -->
+          <button class="btn func" data-action="clear">C</button>
+          <button class="btn func" data-action="clear-entry">CE</button>
+          <button class="btn func" data-action="history-clear">Изчисти История</button>
+          <button class="btn op" data-value="÷">÷</button>
+
+          <!-- row 2 -->
+          <button class="btn num" data-value="7">7</button>
+          <button class="btn num" data-value="8">8</button>
+          <button class="btn num" data-value="9">9</button>
+          <button class="btn op" data-value="×">×</button>
+
+          <!-- row 3 -->
+          <button class="btn num" data-value="4">4</button>
+          <button class="btn num" data-value="5">5</button>
+          <button class="btn num" data-value="6">6</button>
+          <button class="btn op" data-value="-">−</button>
+
+          <!-- row 4 -->
+          <button class="btn num" data-value="1">1</button>
+          <button class="btn num" data-value="2">2</button>
+          <button class="btn num" data-value="3">3</button>
+          <button class="btn op" data-value="+">+</button>
+
+          <!-- row 5 -->
+          <button class="btn num" data-value="0">0</button>
+          <button class="btn num" data-value=".">.</button>
+          <button class="btn func-eq" data-action="equals">=</button>
+          <button class="btn op" data-value="^">xʸ</button>
+        </div>
+
+        <!-- scientific panel -->
+        <div id="sciPanel" class="sci-grid hidden">
+          <button class="btn sci" data-value="sin(">sin</button>
+          <button class="btn sci" data-value="cos(">cos</button>
+          <button class="btn sci" data-value="tan(">tan</button>
+          <button class="btn sci" data-value="log(">log</button>
+
+          <button class="btn sci" data-value="ln(">ln</button>
+          <button class="btn sci" data-value="sqrt(">√</button>
+          <button class="btn sci" data-value="^2">x²</button>
+          <button class="btn sci" data-value="^3">x³</button>
+
+          <button class="btn sci" data-value="pi">π</button>
+          <button class="btn sci" data-value="e">e</button>
+          <button class="btn sci" data-action="fact">n!</button>
+          <button class="btn sci" data-value="(">(</button>
+
+          <button class="btn sci" data-value=")">)</button>
+        </div>
+      </section>
+
+      <aside class="history-area">
+        <h2>История</h2>
+        <ul id="historyList" class="history-list"></ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
